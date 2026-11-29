@@ -24,6 +24,24 @@ const CV = {
     'Güvenlik':   ['Güvenli Kodlama', 'OWASP', 'Kimlik Doğrulama'],
   },
   experience: [
+    { role: 'Uzun Dönem Stajyer', company: 'Yılport Holding', unit: 'Bilgi İşlem', date: 'Temmuz 2026 — Aralık 2026',
+      desc: 'Bilgi İşlem biriminde BT Operasyonları ekibinin aktif bir üyesi olarak çalışıyorum; uzaktan ve yerinde gelen kullanıcı taleplerine destek veriyor, liman terminali altyapısındaki sistem, cihaz ve ağ sorunlarını çözüyorum.',
+      highlights: [
+        'BT hizmet masası (service desk) portallarını yönetiyor, ilgili departmanların daha verimli çalışması için süreç iyileştirmeleri ve çözümler sunuyorum.',
+        'BT otomasyon sistemlerinin kurulum ve yönetimini yapıyor; QC ve RTG vinç CCTV\'leri, terminal tabletleri, araç tanıma sistemleri ve kiosk cihazlarındaki L1/L2 sorunlarını çözüyorum.',
+        'Switch\'ler ile diğer ağ ve güvenlik sistemlerini yapılandırıyor, yönetiyor ve L1/L2 seviyesindeki sorunları gideriyorum.',
+      ],
+      stack: [
+        ['Active Directory / DHCP', 'Kullanıcı hesapları, gruplar, dağıtım grupları, kişiler ve ağ cihazlarının yönetimi.'],
+        ['Microsoft Exchange', 'Yedekleme, lisans ve posta yönetimi; posta hatalarının teşhisi.'],
+        ['SCCM', 'Son kullanıcı cihazlarının yönetimi.'],
+        ['ITSM / ITIL', 'Son kullanıcı hizmet masası desteği ve varlık yönetimi.'],
+        ['Windows PowerShell', 'Cihazları domaine ekleme; grup, hesap, kişi ve dağıtım listelerini düzenleme.'],
+        ['Donanım', 'İleri düzey donanım bilgisi; hızlı arıza tespiti, yükseltme ve kurulum.'],
+        ['Microsoft Office', 'Kullanıcı yapılandırmaları ve kurulumları.'],
+        ['Endüstriyel Ekipman', 'Operatör ve vinç VMT tablet PC\'lerinin bakımı ve kurulumu.'],
+      ],
+      tags: ['Ayrıntılara Önem Verme', 'Proje Yönetimi', 'ITIL', 'BT Operasyonları', 'Çözüm Uygulama', 'Operasyon Yönetimi'] },
     { role: 'Yazılım Geliştirme Stajyeri', company: 'TrTek', date: '2023 — Günümüz',
       desc: 'N-katmanlı mimari, .NET ve SQL Server kullanarak kurumsal yazılım geliştirdim. Katmanlı servisler yazdım, veri erişim katmanında çalıştım ve iç araçlar için iş mantığı entegrasyonu sağladım.',
       tags: ['C#', '.NET', 'N-katmanlı', 'MS SQL'] },
@@ -398,7 +416,12 @@ function renderTimeline() {
           <h3 class="tl-role">${e.role} <span class="co">@ ${e.company}</span></h3>
           <span class="tl-date">${e.date}</span>
         </div>
+        ${e.unit ? `<div class="tl-unit">// ${e.unit}</div>` : ''}
         <p class="tl-desc">${e.desc}</p>
+        ${e.highlights ? `<ul class="tl-list">${e.highlights.map(h => `<li>${h}</li>`).join('')}</ul>` : ''}
+        ${e.stack ? `
+        <div class="tl-sub">// teknik yetkinlikler</div>
+        <dl class="tl-stack">${e.stack.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
         <div class="tl-tags">${e.tags.map(t => `<span>${t}</span>`).join('')}</div>
       </div>
     </div>
@@ -630,7 +653,7 @@ const Terminal = (() => {
     },
     deneyim: async () => {
       for (const e of CV.experience) {
-        await decode(`<span class="accent">${e.date}</span>  ${e.role} @ ${e.company}`, 'out', 10);
+        await decode(`<span class="accent">${e.date}</span>  ${e.role} @ ${e.company}${e.unit ? ` · ${e.unit}` : ''}`, 'out', 10);
         await decode(`            ${e.desc}`, 'out', 6);
       }
     },

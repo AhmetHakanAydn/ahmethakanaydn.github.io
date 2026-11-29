@@ -370,7 +370,32 @@ section { position: relative; padding: clamp(4rem, 9vw, 7rem) 0; }
 .tl-role { font-size: 1.05rem; font-weight: 600; margin: 0; }
 .tl-role .co { color: var(--blue); }
 .tl-date { font-family: var(--mono); font-size: 0.78rem; color: var(--purple-bright); white-space: nowrap; }
+.tl-unit { font-family: var(--mono); font-size: 0.75rem; color: var(--blue-bright); letter-spacing: 0.04em; }
 .tl-desc { color: var(--text-dim); font-size: 0.9rem; line-height: 1.7; margin: 0.5rem 0 0.75rem; }
+.tl-list { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.45rem; }
+.tl-list li {
+  position: relative; padding-left: 1.1rem;
+  color: var(--text-dim); font-size: 0.88rem; line-height: 1.65;
+}
+.tl-list li::before {
+  content: '▸'; position: absolute; left: 0; top: 0;
+  color: var(--blue); font-family: var(--mono);
+}
+.tl-sub {
+  font-family: var(--mono); font-size: 0.72rem; color: var(--purple-bright);
+  letter-spacing: 0.06em; margin: 0 0 0.5rem;
+}
+.tl-stack {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.5rem; margin: 0 0 1rem;
+}
+.tl-stack > div {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  background: rgba(59, 130, 246, 0.04);
+}
+.tl-stack dt { font-family: var(--mono); font-size: 0.76rem; color: var(--text); margin-bottom: 0.2rem; }
+.tl-stack dd { margin: 0; font-size: 0.8rem; line-height: 1.55; color: var(--text-dim); }
 .tl-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .tl-tags span {
   font-family: var(--mono); font-size: 0.7rem;
