@@ -9,7 +9,7 @@ const CV = {
   name: 'Ahmet Hakan Aydın',
   role: 'Yazılım Geliştirici · AI-first',
   location: 'Kocaeli, TR',
-  university: 'Isparta Üniversitesi',
+  university: 'Isparta Uygulamalı Bilimler Üniversitesi',
   status: 'MÜSAİT',
   email: 'ahmettaydin88@gmail.com',
   linkedin: 'linkedin.com/in/ahmethakan-aydin',
@@ -53,9 +53,13 @@ const CV = {
       tags: ['C#', 'Python', 'Araç'] },
   ],
   certs: [
-    { title: 'Siber Güvenlik Temelleri', org: 'Verkosis', desc: 'Savunma odaklı güvenlik, güvenli kodlama ve tehdit modelleme.' },
-    { title: 'Yazılım Mühendisliği Programı', org: 'BTK Akademi', desc: 'Backend, veritabanı ve sistem tasarımı.' },
-    { title: '.NET & N-katmanlı Mimari', org: 'Bissatek', desc: 'C# ile katmanlı mimari ve kurumsal kalıplar.' },
+    { title: 'ASP.NET Core MVC', org: 'BTK Akademi', year: 2025 },
+    { title: 'ASP.NET Core Web API', org: 'BTK Akademi', year: 2025 },
+    { title: 'C# Programlama', org: 'BTK Akademi', year: 2025 },
+    { title: 'Uygulamalarla SQL', org: 'BTK Akademi', year: 2025 },
+    { title: 'HTML5 ile Web Geliştirme', org: 'BTK Akademi', year: 2025 },
+    { title: 'Beyaz Şapkalı Hacker Eğitimi', org: 'Verkosis', year: 2024 },
+    { title: 'Frontend Geliştirme & Yapay Zeka Teknolojileri', org: 'Bissatek', year: 2021 },
   ]
 };
 
@@ -438,8 +442,8 @@ function renderCerts() {
       <div class="tilt-inner">
         <span class="cert-badge">● DOĞRULANDI</span>
         <h3 class="repo-name">${c.title}</h3>
-        <p class="repo-desc">${c.desc}</p>
-        <div class="repo-stats"><span>${c.org}</span></div>
+        ${c.desc ? `<p class="repo-desc">${c.desc}</p>` : ''}
+        <div class="repo-stats"><span>${c.org}</span>${c.year ? `<span>${c.year}</span>` : ''}</div>
       </div>
     </article>
   `).join('');
@@ -664,7 +668,7 @@ const Terminal = (() => {
       document.getElementById('projeler')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
     sertifikalar: async () => {
-      for (const c of CV.certs) await decode(`• ${c.title} — <span class="accent">${c.org}</span>`);
+      for (const c of CV.certs) await decode(`• ${c.title} — <span class="accent">${c.org}${c.year ? ` (${c.year})` : ''}</span>`);
     },
     egitim: async () => {
       await decode(`• ${CV.university} — Bilgisayar Mühendisliği`);
