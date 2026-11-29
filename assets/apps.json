@@ -1,0 +1,124 @@
+{
+  "updatedAt": "2026-11-29T11:48:34.007Z",
+  "apps": [
+    {
+      "id": "app.bura.bura",
+      "name": "Bura – Mekân Keşfi",
+      "summary": "Bura, nereye gideceğine arkadaşlarınla birlikte karar verdiğin mekân keşif uygulaması.",
+      "description": "Bura, nereye gideceğine arkadaşlarınla birlikte karar verdiğin mekân keşif uygulaması. Türkiye genelinde 250 binden fazla mekân tek haritada.\n\n• ARKADAŞLARIN NE DİYOR?\nYorumları yabancılardan değil, güvendiğin insanlardan gör. Karşılıklı takipleştiğin herkes arkadaş çemberindedir; onların ziyaretleri akışında önce gelir.\n\n• GERÇEK FİYATLAR\nKişi başı ne ödendiğini topluluktan öğren. Hesap gelince sürpriz yok.\n\n• SANA GÖRE EŞLEŞME\nZevk profilin (mutfak, ortam, bütçe), arkadaşlarının puanları ve topluluk verisi tek bir eşleşme yüzdesinde birleşir. Bir mekânın neden önerildiğini de açıkça yazarız.\n\n• HARİTADA KEŞFET\nBütün mekânlar haritada; uzaklaştıkça kümelenir. Paneli aşağı indir, harita tam ekran olsun. Şehre, imkânlara ve fiyata göre süz.\n\n• BANA ÖNER\nBütçeni ve havanı seç, birbirinden farklı üç öneri al. Her önerinin nedeni yanında yazar.\n\n• GRUP PLANI\nArkadaşlarını davet et, aday mekânları birlikte oylayın, karar kendiliğinden çıksın.\n\n• ŞU AN NASIL?\nMekândakilerin anlık bildirimleri: sakin mi, kalabalık mı, sıra var mı?\n\n• LİSTELER VE SIRALAMAN\nGittiklerin, gitmek istediklerin ve kendi listelerin bir arada. Mekânları ikişer ikişer kıyaslayarak kişisel sıralamanı oluştur.\n\n• PAYLAŞ, KATKI YAP\nNe yediğini, ortamı ve kişi başı fiyatı birkaç dokunuşla paylaş. Katkıların puan ve seviye kazandırır; listede olmayan bir mekânı sen ekle.\n\nGÜVENİLİR VE ŞEFFAF\nPara asla sıralamayı ve puanları etkilemez. Sponsorlu içerik her zaman açıkça etiketlenir. Bir içerik gizlenirse sahibi bilir ve itiraz edebilir. Reklam ve izleme yok; konumun yalnız uygulamayı kullanırken ve izin verirsen kullanılır.\n\nKaranlık mod, Türkçe ve İngilizce.",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5e/01/ee/5e01ee61-5bde-13a4-baf7-32a8b505a6fe/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "screenshots": [
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a7/0e/3e/a70e3e69-01e4-405f-5541-b6455efacc9b/1-akis.png/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a7/0e/3e/a70e3e69-01e4-405f-5541-b6455efacc9b/1-akis.png/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b6/60/66/b660664b-75e7-e07a-3b8a-46f6e08d2315/2-kesfet.png/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b6/60/66/b660664b-75e7-e07a-3b8a-46f6e08d2315/2-kesfet.png/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/94/33/d2/9433d2e4-a099-4bc2-ca77-684b2d33b42b/3-mekan.png/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/94/33/d2/9433d2e4-a099-4bc2-ca77-684b2d33b42b/3-mekan.png/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/24/55/3b/24553b00-3d83-b00e-eec9-a38682cbbbb2/5-harita.png/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/24/55/3b/24553b00-3d83-b00e-eec9-a38682cbbbb2/5-harita.png/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ac/fb/4a/acfb4a71-802d-a6c4-8f8d-fa5656a4fc70/6-profil.png/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ac/fb/4a/acfb4a71-802d-a6c4-8f8d-fa5656a4fc70/6-profil.png/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/79/8e/a0/798ea071-7ded-7d1e-5cca-105d34fdfdc7/4-bana-oner.png/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/79/8e/a0/798ea071-7ded-7d1e-5cca-105d34fdfdc7/4-bana-oner.png/1000x0w.webp"
+        }
+      ],
+      "genres": [
+        "Yiyecek ve İçecek",
+        "Sosyal Ağ"
+      ],
+      "website": "https://buraapp.com.tr/support",
+      "privacyPolicy": null,
+      "video": null,
+      "version": "1.0.0",
+      "released": "2026-11-25",
+      "updated": "2026-11-26",
+      "ios": {
+        "url": "https://apps.apple.com/tr/app/bura-mek%C3%A2n-ke%C5%9Ffi/id6808175539",
+        "rating": null,
+        "ratingCount": 0
+      },
+      "android": null
+    },
+    {
+      "id": "com.uniqampus.app",
+      "name": "UniQampus",
+      "summary": "Kampüs topluluğu: Goygoy, Anlık, ikinci el, yol paylaşımı ve etkinlikler.",
+      "description": "UniQampus, üniversite hayatını tek uygulamada toplayan kampüs topluluğudur. Goygoy'da kampüsün gündemini takip et, Anlık paylaş, hocanı değerlendir, ikinci el eşyanı sat, yol arkadaşı bul ve etkinlikleri kaçırma.\n\nKayıt; e-posta adresin, cep telefonu numaran ve şifrenle yapılır, e-postana gelen kodla doğrulanır. Paylaşım yapmak, mesaj göndermek ve ilan vermek için öğrenciliğini doğrularsın; belgen ekibimizce incelenir. Böylece içerik üreten herkes doğrulanmış bir öğrencidir.\n\nGOYGOY, ANLIK & REELS\n• Üniversitem, Şehrim, Bölümüm ve Türkiye akışları\n• Fotoğraf ve video paylaş; #etiket, @bahsetme ve konum ekle\n• Beğen, yorumla, gönderileri kaydet\n• Anlık: seçtiğin süre sonunda (en çok 24 saat) kaybolan fotoğraf ve videolar\n• Reels: videoları dikey akışta izle\n\nÖĞRENCİ GAZETESİ\n• Haftalık dijital sayıyı oku, kendi yazını gönder\n\nHOCA DEĞERLENDİRME\n• Hocaları birden çok ölçüte göre puanla\n• Diğer öğrencilerin ortalama puanlarını gör\n\nMARKET\n• İkinci el: fotoğraflı ilan, kategori ve fiyat filtresi, teklif ver\n• Satıcıya mesaj at, favorilere ekle, satıldı olarak işaretle\n• İş ilanları ve Ev/Apart Devir ilanları\n\nKAYIP & BULUNTU\n• Kaybettiğin ya da bulduğun eşyayı paylaş; bulan kişiye ya da sahibine doğrudan yaz\n\nULAŞIM & YOL PAYLAŞIMI\n• Aynı güzergâhtaki öğrencilerle yol paylaş\n• Boş koltukları gör, katılma isteği gönder, sürücü olarak onayla\n• Anlaşmalı taksi duraklarında öğrenciye özel indirim\n\nAKTİVİTE PARTNERİ\n• Spor, sosyal ve ders çalışma etkinlikleri oluştur ya da katıl\n• Başvuruları sen onayla\n\nFORUM\n• Kategorili forumda tartış, anket aç, konuları ve kişileri takip et\n\nMESAJLAR\n• Sesli mesaj, fotoğraf, video ve belge gönder\n• Emoji tepki, yanıtla, ilet, düzenle, sabitle; okundu bilgisi\n• Sohbet temaları, arşiv ve PIN ya da yüz/parmak iziyle kilitlenen gizli sohbetler\n\nETKİNLİKLER\n• Konser, seminer, spor ve kampüs etkinliklerini keşfet; kayıt ol, favorilere ekle\n• Etkinlik afişleri ve bilet bağlantıları\n\nESNAF REHBERİ & HEDİYELER\n• Kampüs çevresindeki kafe, restoran ve işletmeleri keşfet\n• Anlaşmalı esnafta QR okutarak öğrenci indiriminden yararlan\n• Hediye Havuzu, arkadaşını davet ederek kazanılan hediyeler ve dönemsel ücretsiz hediye kampanyaları\n\nGÖREVLER & ÖDÜLLER\n• Günlük ve haftalık görevleri tamamla, XP kazan, seviye atla\n• Rozet topla, liderlik tablosunda yüksel\n• Haftalık ödüller ve kuponlar\n\nGÜVENLİK & GİZLİLİK\n• E-posta adresin başkalarına görünmez; kullanıcı adınla katılırsın\n• Profilini QR koduyla paylaş\n• İstemediğin kişiyi engelle, uygunsuz içeriği bildir\n• Konum isteğe bağlıdır; uygulama konumunu arka planda takip etmez\n• Yüklediğin fotoğraflardaki konum bilgisi otomatik silinir\n\nYeni öğrenci misin? Kişisel e-postanla hemen kaydol, kampüsü keşfet; öğrenci belgen hazır olunca doğrulamanı başlat, onaylanınca tüm özellikler açılır.\n\nHocandan ikinci el kitaba, ders arkadaşından kampüs etkinliğine kadar üniversite hayatın tek yerde: UniQampus.",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ba/03/a2/ba03a283-4fbc-713b-f2d9-86861dcbacf7/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+      "screenshots": [
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3e/5a/1f/3e5a1f2d-5d88-27db-f765-913798b52952/01_IMG_0447.PNG/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3e/5a/1f/3e5a1f2d-5d88-27db-f765-913798b52952/01_IMG_0447.PNG/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/be/df/78/bedf786a-8584-27a2-33cd-3e54feaaf2c6/11_IMG_0457.PNG/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/be/df/78/bedf786a-8584-27a2-33cd-3e54feaaf2c6/11_IMG_0457.PNG/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7d/d1/6e/7dd16ea8-892d-a0bd-c0a3-33d036322d48/02_IMG_0448.PNG/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7d/d1/6e/7dd16ea8-892d-a0bd-c0a3-33d036322d48/02_IMG_0448.PNG/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8e/27/b2/8e27b255-2935-60bb-3f27-d75e99e11a67/03_IMG_0449.PNG/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8e/27/b2/8e27b255-2935-60bb-3f27-d75e99e11a67/03_IMG_0449.PNG/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/63/0d/a6/630da601-4553-427d-410a-56832ff5e723/04_IMG_0450.PNG/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/63/0d/a6/630da601-4553-427d-410a-56832ff5e723/04_IMG_0450.PNG/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/49/08/f1/4908f1df-42dd-aebc-3ea4-c9066ee7b4fe/05_IMG_0451.PNG/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/49/08/f1/4908f1df-42dd-aebc-3ea4-c9066ee7b4fe/05_IMG_0451.PNG/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/0b/09/fd0b091a-2a9f-08b3-4a4c-82eb14f8fcfe/06_IMG_0452.PNG/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/0b/09/fd0b091a-2a9f-08b3-4a4c-82eb14f8fcfe/06_IMG_0452.PNG/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1c/7f/f8/1c7ff812-b441-248e-9e5c-ccbb08e3c9bc/07_IMG_0453.PNG/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1c/7f/f8/1c7ff812-b441-248e-9e5c-ccbb08e3c9bc/07_IMG_0453.PNG/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/74/cd/8b/74cd8bd8-f00b-908b-a082-2662a1c31c33/08_IMG_0454.PNG/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/74/cd/8b/74cd8bd8-f00b-908b-a082-2662a1c31c33/08_IMG_0454.PNG/1000x0w.webp"
+        },
+        {
+          "thumb": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/58/ea/07/58ea0752-1fae-bfd6-3c58-fccc0a3688ed/09_IMG_0455.PNG/400x0w.webp",
+          "full": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/58/ea/07/58ea0752-1fae-bfd6-3c58-fccc0a3688ed/09_IMG_0455.PNG/1000x0w.webp"
+        }
+      ],
+      "genres": [
+        "Sosyal Ağ",
+        "Eğitim"
+      ],
+      "website": "https://uniqampus.org/",
+      "privacyPolicy": "https://uniqampus.org/privacy/",
+      "video": "https://www.youtube.com/watch?v=3EhWZ7gH7ro",
+      "version": "1.2.1",
+      "released": "2026-06-26",
+      "updated": "2026-11-19",
+      "ios": {
+        "url": "https://apps.apple.com/tr/app/uniqampus/id6773794797",
+        "rating": 4.1,
+        "ratingCount": 14
+      },
+      "android": {
+        "url": "https://play.google.com/store/apps/details?id=com.uniqampus.app",
+        "rating": 5,
+        "ratingCount": 22,
+        "installs": "500+"
+      }
+    }
+  ]
+}

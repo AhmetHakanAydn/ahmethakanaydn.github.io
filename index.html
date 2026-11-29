@@ -45,6 +45,7 @@
           <a href="#profil">~/profil</a>
           <a href="#yetenekler">~/yetenekler</a>
           <a href="#deneyim">~/deneyim</a>
+          <a href="#uygulamalar">~/uygulamalar</a>
           <a href="#projeler">~/projelerim</a>
           <a href="#sertifikalar">~/sertifikalar</a>
           <a href="#iletisim">~/iletisim</a>
@@ -135,10 +136,24 @@
       <div class="timeline" id="timeline"></div>
     </section>
 
+    <!-- Mobil Uygulamalar (assets/apps.json — App Store & Google Play'den otomatik) -->
+    <section id="uygulamalar">
+      <div class="sec-head reveal-3d">
+        <span class="sec-idx">// 03</span>
+        <h2 class="sec-title">Mobil <span class="accent">uygulamalar</span></h2>
+        <span class="sec-rule"></span>
+      </div>
+      <div class="repos-bar reveal-3d">
+        <span class="repos-status" id="appsStatus"><span class="dot"></span> mağaza verileri yükleniyor...</span>
+        <span id="appsMeta">—</span>
+      </div>
+      <div class="apps-grid" id="appsGrid"></div>
+    </section>
+
     <!-- Projelerim -->
     <section id="projeler">
       <div class="sec-head reveal-3d">
-        <span class="sec-idx">// 03</span>
+        <span class="sec-idx">// 04</span>
         <h2 class="sec-title">Projelerim <span class="accent-purple">// GitHub</span></h2>
         <span class="sec-rule"></span>
       </div>
@@ -152,7 +167,7 @@
     <!-- Sertifikalar -->
     <section id="sertifikalar">
       <div class="sec-head reveal-3d">
-        <span class="sec-idx">// 04</span>
+        <span class="sec-idx">// 05</span>
         <h2 class="sec-title">Sertifikalar <span class="accent-purple">// doğrulandı</span></h2>
         <span class="sec-rule"></span>
       </div>
@@ -162,7 +177,7 @@
     <!-- İletişim -->
     <section id="iletisim">
       <div class="sec-head reveal-3d">
-        <span class="sec-idx">// 05</span>
+        <span class="sec-idx">// 06</span>
         <h2 class="sec-title">İletişime <span class="accent">geç</span></h2>
         <span class="sec-rule"></span>
       </div>
@@ -210,6 +225,16 @@
       <input id="termInput" type="text" autocomplete="off" spellcheck="false" aria-label="terminal girdisi" />
     </div>
   </section>
+  <!-- Uygulama detayı + ekran görüntüsü görüntüleyici -->
+  <dialog id="appDialog" class="app-dialog" aria-labelledby="appDialogTitle"></dialog>
+  <dialog id="shotViewer" class="shot-viewer" aria-label="Ekran görüntüleri">
+    <div class="shot-track" id="shotTrack"></div>
+    <button type="button" class="shot-nav prev" data-dir="-1" aria-label="önceki">‹</button>
+    <button type="button" class="shot-nav next" data-dir="1" aria-label="sonraki">›</button>
+    <button type="button" class="shot-close" data-close aria-label="kapat">×</button>
+    <div class="shot-count" id="shotCount"></div>
+  </dialog>
+
   <button class="term-dock" id="termDock"><span class="dot"></span>terminali aç</button>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>

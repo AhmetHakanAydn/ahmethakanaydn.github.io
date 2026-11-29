@@ -541,6 +541,181 @@ function repoCardHTML(r) {
 }
 
 /* ============================================================
+   6b) Mobil uygulamalar — assets/apps.json
+   Veri, App Store ve Google Play'den GitHub Actions ile her gün
+   güncellenir (.github/workflows/update-apps.yml).
+   ============================================================ */
+const STORE_ICONS = {
+  ios: '<svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>',
+  android: '<svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>',
+};
+let APPS = [];
+
+const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//.test(u) ? escapeHtml(u) : null);
+const termText = (s) => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const fmtDate = (d) => (d ? new Date(`${d.slice(0, 10)}T00:00:00`).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+const fmtRating = (n) => Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const appShots = (a) => (a.screenshots || []).filter(s => safeUrl(s.thumb) && safeUrl(s.full));
+
+async function loadApps() {
+  const grid = document.getElementById('appsGrid');
+  const statusEl = document.getElementById('appsStatus');
+  const metaEl = document.getElementById('appsMeta');
+  if (!grid) return;
+  grid.innerHTML = Array.from({ length: 2 }).map(() => `<div class="repos-skeleton"></div>`).join('');
+  try {
+    const res = await fetch('assets/apps.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    APPS = Array.isArray(data.apps) ? data.apps : [];
+    grid.innerHTML = APPS.map(appCardHTML).join('');
+    attachTilt(grid);
+    observeReveal(grid);
+    statusEl.innerHTML = `<span class="dot"></span> App Store · Google Play`;
+    metaEl.textContent = `${APPS.length} uygulama · güncellendi ${fmtDate(data.updatedAt)}`;
+  } catch (err) {
+    grid.innerHTML = '';
+    statusEl.innerHTML = `<span class="dot" style="background:var(--rose);box-shadow:0 0 8px var(--rose)"></span> mağaza verileri yüklenemedi`;
+    metaEl.textContent = err.message;
+  }
+}
+
+function storeButtons(a) {
+  const btn = (url, icon, label) => `
+    <a class="store-btn" href="${url}" target="_blank" rel="noopener">${icon}<span><small>İndir</small>${label}</span></a>`;
+  return [
+    a.ios && safeUrl(a.ios.url) && btn(safeUrl(a.ios.url), STORE_ICONS.ios, 'App Store'),
+    a.android && safeUrl(a.android.url) && btn(safeUrl(a.android.url), STORE_ICONS.android, 'Google Play'),
+  ].filter(Boolean).join('');
+}
+
+function storeStats(a) {
+  const stat = (s, icon, name) => {
+    const rating = s.ratingCount
+      ? `<span class="star">★</span> ${fmtRating(s.rating)} <span class="mute">(${s.ratingCount})</span>`
+      : `<span class="mute">henüz puan yok</span>`;
+    const installs = s.installs ? ` · ${escapeHtml(s.installs)} indirme` : '';
+    return `<span class="app-stat" title="${name}">${icon}${rating}${installs}</span>`;
+  };
+  return [
+    a.ios && stat(a.ios, STORE_ICONS.ios, 'App Store'),
+    a.android && stat(a.android, STORE_ICONS.android, 'Google Play'),
+  ].filter(Boolean).join('');
+}
+
+function appHeadHTML(a, titleId = '') {
+  const icon = safeUrl(a.icon);
+  return `
+    <div class="app-head">
+      ${icon ? `<img class="app-icon" src="${icon}" alt="" width="64" height="64" loading="lazy">` : ''}
+      <div>
+        <h3 class="app-name"${titleId ? ` id="${titleId}"` : ''}>${escapeHtml(a.name)}</h3>
+        <div class="app-genre">${escapeHtml((a.genres || []).join(' · '))}</div>
+      </div>
+    </div>`;
+}
+
+function shotButtonsHTML(a, i, shots) {
+  return shots.map((s, j) => `
+    <button type="button" class="app-shot" data-app="${i}" data-shot="${j}" aria-label="${escapeHtml(a.name)} ekran görüntüsü ${j + 1}">
+      <img src="${safeUrl(s.thumb)}" alt="" loading="lazy">
+    </button>`).join('');
+}
+
+function appCardHTML(a, i) {
+  const shots = appShots(a).slice(0, 4);
+  return `
+    <article class="tilt-card app-card reveal-3d" style="transition-delay:${i * 70}ms">
+      <span class="glow"></span>
+      <div class="tilt-inner">
+        ${appHeadHTML(a)}
+        <p class="repo-desc">${escapeHtml(a.summary || '')}</p>
+        ${shots.length ? `<div class="app-shots">${shotButtonsHTML(a, i, shots)}</div>` : ''}
+        <div class="app-stats">${storeStats(a)}</div>
+        <div class="app-actions">
+          ${storeButtons(a)}
+          <button type="button" class="store-btn ghost" data-app-detail="${i}">detaylar</button>
+        </div>
+      </div>
+    </article>`;
+}
+
+function openAppDetail(i) {
+  const a = APPS[i];
+  const dlg = document.getElementById('appDialog');
+  if (!a || !dlg) return;
+  const shots = appShots(a);
+  const meta = [a.version && `v${escapeHtml(a.version)}`, a.updated && `son güncelleme ${fmtDate(a.updated)}`].filter(Boolean).join(' · ');
+  const links = [
+    safeUrl(a.website) && `<a href="${safeUrl(a.website)}" target="_blank" rel="noopener">web sitesi ↗</a>`,
+    safeUrl(a.privacyPolicy) && `<a href="${safeUrl(a.privacyPolicy)}" target="_blank" rel="noopener">gizlilik politikası ↗</a>`,
+    safeUrl(a.video) && `<a href="${safeUrl(a.video)}" target="_blank" rel="noopener">▶ tanıtım videosu ↗</a>`,
+  ].filter(Boolean);
+  dlg.innerHTML = `
+    <div class="app-dialog-inner">
+      <button type="button" class="dlg-close" data-close aria-label="kapat">×</button>
+      ${appHeadHTML(a, 'appDialogTitle')}
+      ${meta ? `<div class="app-meta">${meta}</div>` : ''}
+      <div class="app-stats">${storeStats(a)}</div>
+      <div class="app-actions">${storeButtons(a)}</div>
+      ${shots.length ? `<div class="tl-sub">// ekran görüntüleri</div><div class="app-gallery">${shotButtonsHTML(a, i, shots)}</div>` : ''}
+      <div class="tl-sub">// açıklama</div>
+      <div class="app-desc">${escapeHtml(a.description || a.summary || '')}</div>
+      ${links.length ? `<div class="app-links">${links.join('')}</div>` : ''}
+    </div>`;
+  dlg.showModal();
+  dlg.querySelector('.app-dialog-inner').scrollTop = 0;
+}
+
+function openShotViewer(i, j) {
+  const a = APPS[i];
+  const viewer = document.getElementById('shotViewer');
+  const track = document.getElementById('shotTrack');
+  if (!a || !viewer || !track) return;
+  const shots = appShots(a);
+  track.innerHTML = shots.map((s, k) => `
+    <figure class="shot-slide"><img src="${safeUrl(s.full)}" alt="${escapeHtml(a.name)} ekran görüntüsü ${k + 1}" loading="${Math.abs(k - j) <= 1 ? 'eager' : 'lazy'}"></figure>`).join('');
+  viewer.dataset.total = shots.length;
+  viewer.showModal();
+  track.scrollLeft = j * track.clientWidth;
+  updateShotCount();
+}
+
+function updateShotCount() {
+  const viewer = document.getElementById('shotViewer');
+  const track = document.getElementById('shotTrack');
+  const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+  document.getElementById('shotCount').textContent = `${idx + 1} / ${viewer.dataset.total}`;
+}
+
+(function appDialogs() {
+  const dlg = document.getElementById('appDialog');
+  const viewer = document.getElementById('shotViewer');
+  const track = document.getElementById('shotTrack');
+  if (!dlg || !viewer || !track) return;
+  const step = (dir) => track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' });
+
+  document.addEventListener('click', (e) => {
+    const detail = e.target.closest('[data-app-detail]');
+    if (detail) return openAppDetail(+detail.dataset.appDetail);
+    const shot = e.target.closest('.app-shot');
+    if (shot) return openShotViewer(+shot.dataset.app, +shot.dataset.shot);
+    if (e.target.closest('[data-close]')) return e.target.closest('dialog')?.close();
+  });
+  // arka plana tıklayınca kapat
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  viewer.addEventListener('click', (e) => {
+    if (e.target.closest('.shot-nav')) return step(+e.target.closest('.shot-nav').dataset.dir);
+    if (!e.target.closest('img, .shot-close')) viewer.close();
+  });
+  viewer.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); step(-1); }
+  });
+  track.addEventListener('scroll', updateShotCount, { passive: true });
+})();
+
+/* ============================================================
    7) Terminal — "decoding" reveal animation, TR commands
    ============================================================ */
 const Terminal = (() => {
@@ -632,6 +807,7 @@ const Terminal = (() => {
         ['hakkimda',    'operatör profili'],
         ['yetenekler',  'teknik araç kutusu'],
         ['deneyim',     'iş geçmişi'],
+        ['uygulamalar', 'yayındaki mobil uygulamalar'],
         ['projeler',    'GitHub depolarına git'],
         ['sertifikalar','sertifikalar listesi'],
         ['egitim',      'eğitim bilgileri'],
@@ -661,6 +837,17 @@ const Terminal = (() => {
         await decode(`            ${e.desc}`, 'out', 6);
       }
     },
+    uygulamalar: async () => {
+      if (!APPS.length) { await decode(`uygulama verisi henüz yüklenmedi.`, 'out', 10); return; }
+      for (const a of APPS) {
+        const platforms = [a.ios && 'iOS', a.android && 'Android'].filter(Boolean).join(' · ');
+        await decode(`• <span class="accent">${termText(a.name)}</span> — ${platforms}`, 'out', 10);
+        await decode(`  ${termText(a.summary)}`, 'out', 6);
+      }
+      await sleep(300);
+      await decode(`<span class="ok">→ Mobil uygulamalar bölümüne atlanıyor.</span>`, 'ok', 12);
+      document.getElementById('uygulamalar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
     projeler: async () => {
       await decode(`github.com/${CV.github} depoları yükleniyor ...`, 'out', 14);
       await sleep(300);
@@ -686,6 +873,7 @@ const Terminal = (() => {
     skills: async () => COMMANDS.yetenekler(),
     experience: async () => COMMANDS.deneyim(),
     projects: async () => COMMANDS.projeler(),
+    apps: async () => COMMANDS.uygulamalar(),
     contact: async () => COMMANDS.iletisim(),
     clear: async () => COMMANDS.temizle(),
   };
@@ -756,5 +944,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCerts();
   initReveal();
   initNeural();
+  loadApps();
   fetchRepos();
 });

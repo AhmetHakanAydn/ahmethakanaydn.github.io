@@ -1,0 +1,50 @@
+# App Store ve Google Play'deki yayındaki uygulamaları her gün çeker,
+# değişiklik varsa assets/apps.json dosyasını güncelleyip commit eder.
+# Elle çalıştırmak için: GitHub → Actions → "Uygulama verilerini güncelle" → Run workflow
+name: Uygulama verilerini güncelle
+
+on:
+  schedule:
+    - cron: '17 4 * * *' # her gün 07:17 (TSİ)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-apps
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .github/scripts/package-lock.json
+
+      - name: Bağımlılıkları kur
+        working-directory: .github/scripts
+        run: npm ci --no-audit --no-fund
+
+      - name: Mağaza verilerini çek
+        working-directory: .github/scripts
+        run: node fetch-apps.mjs
+
+      - name: Değişiklik varsa commit et
+        run: |
+          if git diff --quiet -- assets/apps.json; then
+            echo "Değişiklik yok."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/apps.json
+          git commit -m "Uygulama verileri güncellendi"
+          git pull --rebase
+          git push

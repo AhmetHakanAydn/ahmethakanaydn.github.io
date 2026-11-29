@@ -1,0 +1,12 @@
+{
+  "name": "fetch-apps",
+  "private": true,
+  "type": "module",
+  "description": "App Store ve Google Play'den yayındaki uygulamaları çekip assets/apps.json dosyasına yazar.",
+  "scripts": {
+    "fetch": "node fetch-apps.mjs"
+  },
+  "dependencies": {
+    "google-play-scraper": "10.1.4"
+  }
+}
