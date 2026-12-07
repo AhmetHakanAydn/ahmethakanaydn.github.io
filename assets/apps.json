@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T11:48:34.007Z",
+  "updatedAt": "2026-12-07T15:10:13.832Z",
   "apps": [
     {
       "id": "app.bura.bura",
@@ -116,7 +116,7 @@
       "android": {
         "url": "https://play.google.com/store/apps/details?id=com.uniqampus.app",
         "rating": 5,
-        "ratingCount": 22,
+        "ratingCount": 23,
         "installs": "500+"
       }
     }
